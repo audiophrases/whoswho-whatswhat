@@ -1,0 +1,7 @@
+import { THING_SETS } from './worker/content/words.ts';
+import { validateDeck } from './game.mjs';
+const fromSet=s=>validateDeck({id:s.id,title:s.title,kind:({animals:'animals',objects:'objects',places:'places',jobs:'people'})[s.id]||'mixed',level:s.level,starters:s.ask.filter(q=>!q.includes(' or ')).slice(0,4),cards:s.things.map((c,i)=>({...c,id:`${s.id}-${i}`}))});
+const names=['Mia','Leo','Zoe','Max','Ivy','Sam','Eva','Tom','Lily','Ben','Nora','Jack','Ruby','Finn','Amy','Luke'];
+const people=validateDeck({id:'people',title:'People',kind:'people',level:'A1',starters:['Has your person got …?','Is your person wearing …?','Has your person got … hair?','Is your person smiling?'],cards:names.map((word,i)=>({id:`person-${i}`,word,emoji:'👤',look:{head:0,skin:(i*7)%20,hairColor:[0,2,4,8,11,15,19,23][i%8],hair:[1,3,7,9,13,16,19,24][i%8],eyes:[0,3,8,12][i%4],mouth:[0,3,6,9][i%4],glasses:i%3===0?1+i%8:0,shirt:(i*5)%28,hat:i%4===0?1+i%12:0}}))});
+const actions=validateDeck({id:'actions',title:'Action verbs',kind:'actions',level:'A1',starters:['Do you need … to do it?','Can you do it indoors?','Do you use your …?','Is it a sport?'],cards:'🏃 run|🏊 swim|💃 dance|🎤 sing|📖 read|✍️ write|🍳 cook|😴 sleep|🚴 cycle|🎨 paint|🧹 sweep|🦘 jump|🎸 play the guitar|📷 take a photo|🪥 brush your teeth|🛒 shop|🧗 climb|🤸 stretch|🚶 walk|⚽ kick'.split('|').map((s,i)=>({id:`action-${i}`,emoji:s.split(' ')[0],word:s.split(' ').slice(1).join(' ')}))});
+export const builtins=[people,...THING_SETS.map(fromSet),actions];
